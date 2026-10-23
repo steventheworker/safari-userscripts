@@ -1,4 +1,7 @@
 const str = `
+	/* /feed/subscriptions hide Most Relevant & Shorts */
+	ytd-rich-section-renderer {display: none !important;}
+	
     ytd-watch-flexy .title {font-size: 2.2em !important;}
 
     ytd-compact-video-renderer:not([watch-feed-big-thumbs]) ytd-thumbnail.ytd-compact-video-renderer {width: 146.1px;}

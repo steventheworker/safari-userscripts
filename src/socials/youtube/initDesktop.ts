@@ -159,6 +159,11 @@ function ListenEvents() {
 				scrollToComments();
 				sortByNew();
 			}
+			if (e.metaKey && e.shiftKey && e.code === "KeyS") {
+				e.preventDefault();
+				if (e.altKey) window.open("/feed/subscriptions");
+				else location.href = "/feed/subscriptions";
+			}
 		},
 		true,
 	);

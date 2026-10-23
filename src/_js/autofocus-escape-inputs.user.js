@@ -13,6 +13,7 @@
 	const escBlacklist = {
 		//these websites commonly have userscripts / sites already blurring input/textarea on escape key
 		"play.pokemonshowdown.com": 1,
+        "localhost:7681": 1, # common port for ttyd
 	};
 	window.addEventListener("keyup", function (e) {
 		const loc = window.location.host;
