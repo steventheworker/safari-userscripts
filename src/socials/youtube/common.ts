@@ -153,6 +153,68 @@ export function autoLoadComments() {
 	}
 }
 
+// skipAd
+const skipBtn: () => HTMLButtonElement | null = () =>
+	doc.querySelector(".ytp-skip-ad-button");
+
+const skipAd = () => {
+	if (skipBtn() && 0) {
+		// this didn't work
+		console.log("Skip via button ...");
+		skipBtn()!.click();
+	} else {
+		console.log("Skip via video ...");
+		const mainVideoNode: HTMLVideoElement | null =
+			document.querySelector(".html5-main-video");
+		if (!mainVideoNode)
+			return console.log(
+				"Skip via video err: .html5-main-video is missing",
+			);
+		mainVideoNode.currentTime = mainVideoNode!.duration;
+	}
+};
+
+let pollingForSkipBtn = false;
+const pollForSkipBtn = (cb: (skipBtn: HTMLButtonElement) => void) => {
+	if (pollingForSkipBtn) return;
+	pollingForSkipBtn = true;
+	function pollLoop() {
+		let btn = skipBtn();
+		console.log("adObserver pollForSkipBtn", btn);
+		if (!btn || btn.style.display === "none") {
+			setTimeout(pollLoop, 500);
+			return;
+		}
+		pollingForSkipBtn = false;
+		cb(btn);
+	}
+	pollLoop();
+};
+
+let adObserver: MutationObserver;
+export function createAdObserver() {
+	const container = doc.querySelector(".video-ads.ytp-ad-module");
+	console.log("createAdObserver", container);
+	adObserver = new MutationObserver((mutationsList, observer) => {
+		for (const mutation of mutationsList) {
+			if (mutation.type === "childList") {
+				if (!mutation.addedNodes.length) continue;
+				console.log("adObserver", mutation);
+				pollForSkipBtn((skipBtn) => {
+					console.log("adObserver skipAd()");
+					setTimeout(skipAd, 0);
+				});
+			}
+		}
+	});
+	const config = {
+		childList: true, // Detects adding/removing children
+		subtree: true, // Optional: detects changes deep inside the element
+		characterData: true, // Optional: detects text content changes directly inside nodes
+	};
+	adObserver.observe(container!, config);
+}
+
 // waitForEls
 export function waitForEls() {
 	waitForEl('ul[role="listbox"]').then((el) =>

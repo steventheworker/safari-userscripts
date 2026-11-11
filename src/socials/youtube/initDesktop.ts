@@ -18,6 +18,7 @@ import {
 	sortByTop,
 	setVID,
 	setCommentSortType,
+	createAdObserver,
 } from "./common";
 
 // remove buttons
@@ -207,8 +208,8 @@ function ListenEvents() {
 		}
 	});
 	(
-		doc.querySelector("input.yt-searchbox-input") as HTMLElement
-	).addEventListener(
+		doc.querySelector(".ytSearchboxComponentInputt") as HTMLElement
+	)?.addEventListener(
 		"keydown",
 		(e: KeyboardEvent) => {
 			if (e.key === "Enter" && e.metaKey) {
@@ -241,4 +242,5 @@ export function initDesktop() {
 	doc.addEventListener("yt-navigate-finish", onMediaLoad); //this gets called instead of load event on safari, so that's cool i guess 🤷‍♀️
 	window.addEventListener("load", onMediaLoad); //chrome doesn't seem to use yt-navigate-finish or yt-navigate-start on pageload... at least @ timing userscript is loaded at right now
 	waitForEls();
+	if (location.pathname === "/watch") createAdObserver();
 }
