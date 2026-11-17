@@ -170,7 +170,7 @@ const skipAd = () => {
 			return console.log(
 				"Skip via video err: .html5-main-video is missing",
 			);
-		mainVideoNode.currentTime = mainVideoNode!.duration;
+		mainVideoNode.currentTime = mainVideoNode!.duration - 0.1;
 	}
 };
 
@@ -198,8 +198,11 @@ export function createAdObserver() {
 	adObserver = new MutationObserver((mutationsList, observer) => {
 		for (const mutation of mutationsList) {
 			if (mutation.type === "childList") {
-				if (!mutation.addedNodes.length) continue;
 				console.log("adObserver", mutation);
+				if (!mutation.addedNodes.length) {
+					pollingForSkipBtn = false;
+					continue;
+				}
 				pollForSkipBtn((skipBtn) => {
 					console.log("adObserver skipAd()");
 					setTimeout(skipAd, 0);

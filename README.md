@@ -1,30 +1,29 @@
 steven's userscripts &nbsp; &nbsp; &nbsp; &nbsp; -- targeting macOS Firefox and Safari (iOS too), but works on all platforms
 
-start the hot reload server: ```pnpm dev``` and ```pnpm  build``` ouptut ```Userscripts/<subfolder>.user.js```
-for ```src/<subfolder>/index.ts``` 
+- start the hot reload server: ```pnpm dev```
 
-```src/_js``` holds raw .user.js files
+- ```pnpm  build``` => out dir for each ```src/<subfolder>``` => ```Userscripts/<src_subfolder>.user.js```
 
-### <u>Install</u>
+### <u>Setup</u>
 1. Safari: [<u>**quoid/Userscripts**</u>](https://itunes.apple.com/us/app/userscripts/id1463298887) extension ✅
 
-1. Firefox / Other:
-   2. <u>**Violentmonkey**</u>: &nbsp; step 1, open globals.user.js in the built-in editor and open the settings tab. Set the position to 1, and "run at" to document-start.
-      - <u>**OPTIONAL</u> (Firefox setup**):
-        - host safari-userscripts/Userscripts  as http://localhost/userscripts (port 80) with any web server
-        - mini userscript manager (a userscript manager for your userscript manager)
-          - `script0.user.js` + `script1.user.js` —load directory of userscripts
-          exposed functions: `clearUserScriptCache  &  refreshUserScriptCache loadUserscript, enableUserscript, disableUserscript, logInjectedUserscripts`)
+1. Firefox:
+   2. <u>**Violentmonkey setup**</u>:
+      - `docker compose up -d` (or use postbuild script in package.json to move `Userscripts/` to your web server root.
+      - **<u>script0/script1:**</u> *"a userscript manager for your userscript manager"* —provides an experience closer to Safari's (serve folder of userscripts without managing individual entries in the Userscript Manager).
+        - import `script0.user.js` & `script1.user.js`. Ensure execution order: script0 runs before script1. Then set @run-at document-start for script1.
+          - functions exposed to window:
+            - `clearUserScriptCache, refreshUserScriptCache`
+            - `enableUserscript, disableUserscript, loadUserscript`
+            - `logInjectedUserscripts`
 
 install: ```pnpm install``` (don't forget to approve builds if asked) ```pnpm run build```
 
-Assuming you cloned this repo to the root of iCloud (and have 'Keep Downloaded' checked):
+**Symbolically link iCloud Userscripts (with 'Keep Downloaded' checked) —to nginx web root:**
 
 ```
-ln -s '/Users/<your_user>/Library/Mobile Documents/com~apple~CloudDocs/safari-userscripts/Userscripts' /opt/homebrew/var/www
+ln -s '/Users/<user>/Library/Mobile Documents/com~apple~CloudDocs/safari-userscripts/Userscripts' /opt/homebrew/var/www
 ```
-
-adds a  symbolic link to the default path used by web servers like nginx (when installed via brew)
 
 &nbsp;
 
@@ -80,7 +79,8 @@ YouTube
 -   Comments sort by T(op) N(ew)
 -   fullscreen theater mode, auto load comments
 -   change all shorts links to regular video player
--   (mobile) keep scrolled past “Open in App” banner
+-   (mobile) keep scrolled past “Open in App” banner 
+-   click ad-skip button when available 
 
 TikTok
 
@@ -89,6 +89,7 @@ TikTok
 
 &nbsp;
 
-```pnpm dev ``` starts hot reload server.
 
-```pnpm run update ``` (git pull && pnpm build)
+Tips:
+- Userscripts in `src/_private` are also compiled, and gitignore'd.
+- `src/_private/_js` & `src/_js` hold raw .user.js files.
