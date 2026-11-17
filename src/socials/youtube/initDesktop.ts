@@ -231,6 +231,7 @@ function ListenEvents() {
 export function initDesktop() {
 	initCommon();
 	if (window.location.pathname === "/live_chat") return; //don't run userscript in liveChat iframe
+	createAdObserver(); // Also discover ads after SPA navigation from the homepage.
 	mainFn();
 	//check if finished loading new video
 	win.onPageLoaded(onMediaLoad);
@@ -242,5 +243,4 @@ export function initDesktop() {
 	doc.addEventListener("yt-navigate-finish", onMediaLoad); //this gets called instead of load event on safari, so that's cool i guess 🤷‍♀️
 	window.addEventListener("load", onMediaLoad); //chrome doesn't seem to use yt-navigate-finish or yt-navigate-start on pageload... at least @ timing userscript is loaded at right now
 	waitForEls();
-	if (location.pathname === "/watch") createAdObserver();
 }

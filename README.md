@@ -80,7 +80,7 @@ YouTube
 -   fullscreen theater mode, auto load comments
 -   change all shorts links to regular video player
 -   (mobile) keep scrolled past “Open in App” banner 
--   click ad-skip button when available 
+-   auto-skip when native Skip is available, without seeking — [implementation and Safari debugging notes](docs/youtube-ad-skipping.md)
 
 TikTok
 

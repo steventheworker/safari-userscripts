@@ -8,7 +8,8 @@
     "build": "mkdir -p Userscripts && pnpm clearUserscripts && node scripts/dev.mjs --once && tsc --noEmit",
     "clearUserscripts": "find ./Userscripts -type f -name \"*.user.js\" -exec rm {} +",
     "update": "git pull && pnpm build",
-    "release": "python3 scripts/release.py"
+    "release": "python3 scripts/release.py",
+    "test:youtube": "node --test scripts/youtube-skip-ad.test.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.27.2",
