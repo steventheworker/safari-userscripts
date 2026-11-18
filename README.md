@@ -1,4 +1,4 @@
-steven's userscripts &nbsp; &nbsp; &nbsp; &nbsp; -- targeting macOS Firefox and Safari (iOS too), but works on all platforms
+steven's userscripts (targets Firefox & Safari: macOS/iOS/Linux)
 
 - start the hot reload server: ```pnpm dev```
 
@@ -6,20 +6,22 @@ steven's userscripts &nbsp; &nbsp; &nbsp; &nbsp; -- targeting macOS Firefox and 
 
 ### <u>Setup</u>
 1. Safari: [<u>**quoid/Userscripts**</u>](https://itunes.apple.com/us/app/userscripts/id1463298887) extension ✅
+2. Firefox (<u>**Violentmonkey setup**</u>):
+      - Serve `Userscripts/` using either option:
+        - Docker Compose: `docker compose up -d` (use `sudo` if needed). The included nginx server is local-only by default and serves `Userscripts/` at `http://localhost/userscripts/`.
+        - Add `postbuild` script in `package.json` that moves them to your web server.
+   - **<u>script0/script1:</u>** *"a userscript manager for your userscript manager"* —provides an experience closer to Safari's (serve a folder of userscripts without managing individual entries in the Userscript Manager).
+     - import script0.user.js & script1.user.js. Ensure execution order: script0 runs before script1. Then set @run-at document-start for script1.
+     - Build with `pnpm run build`; nginx auto-indexes the `Userscripts/` directory.
+     - Functions exposed to the page:
+       - `clearUserScriptCache, refreshUserScriptCache`
+       - `enableUserscript, disableUserscript, loadUserscript`
+       - `logInjectedUserscripts`
 
-1. Firefox:
-   2. <u>**Violentmonkey setup**</u>:
-      - `docker compose up -d` (or use postbuild script in package.json to move `Userscripts/` to your web server root.
-      - **<u>script0/script1:**</u> *"a userscript manager for your userscript manager"* —provides an experience closer to Safari's (serve folder of userscripts without managing individual entries in the Userscript Manager).
-        - import `script0.user.js` & `script1.user.js`. Ensure execution order: script0 runs before script1. Then set @run-at document-start for script1.
-          - functions exposed to window:
-            - `clearUserScriptCache, refreshUserScriptCache`
-            - `enableUserscript, disableUserscript, loadUserscript`
-            - `logInjectedUserscripts`
-
-install: ```pnpm install``` (don't forget to approve builds if asked) ```pnpm run build```
-
-**Symbolically link iCloud Userscripts (with 'Keep Downloaded' checked) —to nginx web root:**
+## install:
+1. ```pnpm install``` (don't forget to approve builds if asked)
+2. ``pnpm build``
+3. Firefox: **Symbolically link iCloud Userscripts (with 'Keep Downloaded' checked) —to nginx web root:**
 
 ```
 ln -s '/Users/<user>/Library/Mobile Documents/com~apple~CloudDocs/safari-userscripts/Userscripts' /opt/homebrew/var/www
@@ -90,6 +92,6 @@ TikTok
 &nbsp;
 
 
-Tips:
-- Userscripts in `src/_private` are also compiled, and gitignore'd.
-- `src/_private/_js` & `src/_js` hold raw .user.js files.
+## Tips:
+-  `src/_js` and `src/_private/_js` hold raw .user.js files.
+- Userscripts in `src/_private/<subfolder>` are also compiled (and excluded from version control).

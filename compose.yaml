@@ -1,0 +1,12 @@
+services:
+  userscripts:
+    image: nginx:alpine
+    container_name: safari-userscripts
+    restart: unless-stopped
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./script0.user.js:/usr/share/nginx/html/script0.user.js:ro
+      - ./script1.user.js:/usr/share/nginx/html/script1.user.js:ro
+      - ./Userscripts:/usr/share/nginx/html/userscripts:ro

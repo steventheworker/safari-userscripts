@@ -21,9 +21,9 @@
 // @description 6/6/2024, 11:21:37 PM -- A mini userscript manager for your userscript manager. Loads all userscript found in the webindex (which is shown when there's no index.html on a webserver)    --NOTE: THIS userscript does not have access to the window w/o postMessage (e.source)
 // ==/UserScript==
 
-const SERVER_PORT = 80; // https://localhost/userscripts/scriptName.user.js
+const SERVER_PORT = 80;
 const BASE_URL =
-	"https://localhost" +
+	"http://localhost" +
 	(SERVER_PORT == 80 ? "" : ":" + SERVER_PORT) +
 	"/userscripts";
 
@@ -145,7 +145,10 @@ class RegistryScript {
 		if (/^[^:]+:\/\/localhost\//i.test(pattern)) {
 			try {
 				const parsedURL = new URL(url);
-				if (parsedURL.hostname.toLowerCase() === "localhost" && parsedURL.port) {
+				if (
+					parsedURL.hostname.toLowerCase() === "localhost" &&
+					parsedURL.port
+				) {
 					parsedURL.port = "";
 					url = parsedURL.href;
 				}
