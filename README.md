@@ -9,7 +9,7 @@ steven's userscripts (targets Firefox & Safari: macOS/iOS/Linux)
 2. Firefox (<u>**Violentmonkey setup**</u>):
       - Serve `Userscripts/` using either option:
         - Docker Compose: `docker compose up -d` (use `sudo` if needed). The included nginx server is local-only by default and serves `Userscripts/` at `http://localhost/userscripts/`.
-        - Add `postbuild` script in `package.json` that moves them to your web server.
+        - Add `postbuild` script in `package.json` that moves them to your web server. e.g. `cp -r Userscripts /opt/homebrew/var/www`
    - **<u>script0/script1:</u>** *"a userscript manager for your userscript manager"* —provides an experience closer to Safari's (serve a folder of userscripts without managing individual entries in the Userscript Manager).
      - import script0.user.js & script1.user.js. Ensure execution order: script0 runs before script1. Then set @run-at document-start for script1.
      - Build with `pnpm run build`; nginx auto-indexes the `Userscripts/` directory.
